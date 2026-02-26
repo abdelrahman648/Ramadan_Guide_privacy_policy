@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Privacy Policy for Ramadan Guide mobile application." />
+  <title>Privacy Policy | Ramadan Guide</title>
+  <style>
+    :root{
+      --bg:#070b14;
+      --card:rgba(13, 19, 38, .74);
+      --card2:rgba(10, 16, 32, .78);
+      --text:#f5f7ff;
+      --muted:#c9d2f0;
+      --line:rgba(255,255,255,.10);
+
+      /* Ramadan palette */
+      --gold:#f6d27a;
+      --gold2:#ffdca0;
+      --mint:#59f1d6;
+      --sky:#87b7ff;
+      --ink:#0b1022;
+
+      --shadow: 0 14px 45px rgba(0,0,0,.38);
+      --radius:20px;
+      --max: 1000px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      line-height:1.8;
+      background:
+        radial-gradient(900px 520px at 15% 0%, rgba(246,210,122,.18), transparent 60%),
+        radial-gradient(900px 520px at 85% 10%, rgba(89,241,214,.10), transparent 55%),
+        radial-gradient(1100px 600px at 50% 120%, rgba(135,183,255,.10), transparent 60%),
+        linear-gradient(180deg, #050814 0%, #070b14 40%, #060816 100%);
+      overflow-x:hidden;
+    }
+
+    a{color:var(--gold); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .wrap{max-width:var(--max); margin:0 auto; padding:30px 18px 70px; position:relative}
+
+    /* subtle starfield */
+    .stars{
+      position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.6;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.55) 50%, transparent 55%),
+        radial-gradient(1px 1px at 30% 70%, rgba(255,255,255,.45) 50%, transparent 55%),
+        radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,.38) 50%, transparent 55%),
+        radial-gradient(1px 1px at 75% 50%, rgba(255,255,255,.52) 50%, transparent 55%),
+        radial-gradient(1px 1px at 90% 15%, rgba(255,255,255,.40) 50%, transparent 55%),
+        radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,.35) 50%, transparent 55%),
+        radial-gradient(1px 1px at 88% 85%, rgba(255,255,255,.33) 50%, transparent 55%);
+      background-size: 320px 320px, 420px 420px, 520px 520px, 620px 620px, 720px 720px, 820px 820px, 920px 920px;
+      animation: drift 22s linear infinite;
+    }
+    @keyframes drift{
+      0%{transform:translateY(0)}
+      100%{transform:translateY(22px)}
+    }
+
+    header{
+      position:relative; z-index:1;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+      background:
+        radial-gradient(700px 260px at 18% 0%, rgba(246,210,122,.22), transparent 62%),
+        radial-gradient(700px 260px at 82% 0%, rgba(89,241,214,.12), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      padding:28px;
+      overflow:hidden;
+    }
+
+    .hero{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+
+    .lantern{
+      width:74px; height:92px; flex:0 0 auto;
+      border-radius:18px;
+      background:
+        radial-gradient(40px 40px at 50% 30%, rgba(255,255,255,.28), transparent 60%),
+        linear-gradient(180deg, rgba(246,210,122,.28), rgba(246,210,122,.05));
+      border:1px solid rgba(246,210,122,.28);
+      position:relative;
+      box-shadow: 0 18px 50px rgba(246,210,122,.10);
+    }
+    .lantern:before{
+      content:"";
+      position:absolute; left:50%; top:-12px;
+      width:2px; height:12px;
+      background: rgba(246,210,122,.55);
+      transform:translateX(-50%);
+    }
+    .lantern:after{
+      content:"";
+      position:absolute; left:50%; bottom:-10px;
+      width:22px; height:10px;
+      border-radius: 0 0 12px 12px;
+      background: rgba(246,210,122,.18);
+      border:1px solid rgba(246,210,122,.22);
+      transform:translateX(-50%);
+      box-shadow: 0 16px 40px rgba(246,210,122,.10);
+    }
+
+    h1{
+      margin:0 0 6px;
+      font-size: clamp(28px, 3.8vw, 42px);
+      letter-spacing:.25px;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size: 15px;
+      max-width: 70ch;
+    }
+
+    .pillrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(13, 19, 38, .55);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .pill strong{color:var(--text)}
+
+    .grid{
+      position:relative; z-index:1;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      margin-top:18px;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:20px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    h2{margin:0 0 10px; font-size: 20px}
+    h3{margin:18px 0 8px; font-size: 16px}
+    p{margin: 10px 0}
+    .muted{color:var(--muted)}
+    ul{margin:10px 0 10px 18px}
+    li{margin:6px 0}
+
+    .toc a{display:block; padding:8px 10px; border-radius:12px}
+    .toc a:hover{background:rgba(246,210,122,.10); text-decoration:none}
+
+    .hr{height:1px; background:var(--line); margin:18px 0}
+
+    .note{
+      border:1px dashed rgba(246,210,122,.50);
+      background: rgba(246,210,122,.08);
+      padding:12px 14px;
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:2px 8px;
+      border-radius:999px;
+      background: rgba(89,241,214,.10);
+      border: 1px solid rgba(89,241,214,.26);
+      color: var(--text);
+      font-size: 12px;
+      margin-left:8px;
+      vertical-align: middle;
+    }
+
+    footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size: 13px;
+      text-align:center;
+      position:relative; z-index:1;
+    }
+
+    .topbtn{
+      position:fixed;
+      right:14px;
+      bottom:14px;
+      border:1px solid var(--line);
+      background: rgba(13, 19, 38, .78);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      cursor:pointer;
+      display:none;
+      z-index:5;
+    }
+    .topbtn:hover{background: rgba(13, 19, 38, .92)}
+
+    code{
+      background: rgba(255,255,255,.06);
+      padding: 2px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.08);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12.5px;
+    }
+
+    /* small crescent */
+    .crescent{
+      width:34px; height:34px;
+      border-radius:50%;
+      position:absolute;
+      right:22px; top:20px;
+      box-shadow: -10px 0 0 0 rgba(246,210,122,.85);
+      opacity:.9;
+      filter: drop-shadow(0 0 10px rgba(246,210,122,.25));
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <button class="topbtn" id="topBtn" aria-label="Back to top">↑ Top</button>
+
+  <div class="wrap">
+    <header>
+      <div class="crescent" aria-hidden="true"></div>
+      <div class="hero">
+        <div class="lantern" aria-hidden="true"></div>
+        <div>
+          <h1>Privacy Policy</h1>
+          <p class="sub">
+            This Privacy Policy explains how <strong>Ramadan Guide</strong> (the “App”) handles information when you use
+            the App and related services (the “Services”).
+          </p>
+
+          <div class="pillrow">
+            <span class="pill"><strong>App:</strong> Ramadan Guide</span>
+            <span class="pill"><strong>Developer:</strong> abdelrahman</span>
+            <span class="pill"><strong>Last updated:</strong> February 27, 2026</span>
+            <span class="pill"><strong>Email:</strong> <a href="mailto:lo2tare@gmail.com">lo2tare@gmail.com</a></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Summary of Key Points</h2>
+        <p class="muted">This summary highlights key points. Please read the full policy for complete details.</p>
+
+        <ul>
+          <li><strong>Personal information:</strong> We only process information you provide if you contact us for support (e.g., your email and message).</li>
+          <li><strong>Ads & analytics:</strong> <strong>We do not use ads or analytics</strong> and we do not sell personal information.</li>
+          <li><strong>Automatic data:</strong> The App may collect limited technical diagnostics (such as crash logs) to keep the App stable and secure.</li>
+          <li><strong>Sharing:</strong> We do not share your personal information with third parties except for legal requirements or business transfers.</li>
+          <li><strong>Your rights:</strong> Depending on your location, you may request access or deletion of your data by contacting us.</li>
+        </ul>
+
+        <div class="hr"></div>
+
+        <div class="note">
+          <strong>Good to know:</strong> Because Ramadan Guide has no ads and no analytics, this policy is kept minimal and clear.
+        </div>
+      </section>
+
+      <aside class="card toc">
+        <h2>Table of Contents</h2>
+        <a href="#collect">1. What Information Do We Collect?</a>
+        <a href="#process">2. How Do We Use Your Information?</a>
+        <a href="#share">3. When and With Whom Do We Share Your Information?</a>
+        <a href="#retain">4. How Long Do We Keep Your Information?</a>
+        <a href="#minors">5. Children’s Privacy</a>
+        <a href="#rights">6. Your Privacy Rights</a>
+        <a href="#dnt">7. Do-Not-Track</a>
+        <a href="#regions">8. Region-Specific Rights</a>
+        <a href="#updates">9. Updates to This Policy</a>
+        <a href="#contact">10. Contact Us</a>
+        <a href="#requests">11. Requests (Access/Deletion)</a>
+      </aside>
+    </div>
+
+    <main class="card" style="margin-top:18px">
+      <section id="collect">
+        <h2>1. What Information Do We Collect?</h2>
+
+        <h3>Information you provide to us <span class="badge">In short</span></h3>
+        <p>
+          We collect personal information you voluntarily provide when you contact us for support, feedback, or inquiries.
+          This may include your email address and the content of your message.
+        </p>
+
+        <h3 id="collect-auto">Information collected automatically (limited) <span class="badge">In short</span></h3>
+        <p>
+          When you use the App, we may collect limited technical information necessary to operate and secure the Services,
+          such as device type, operating system version, app version, and diagnostic data (for example, crash logs).
+        </p>
+
+        <h3>Sensitive information</h3>
+        <p>
+          We do not intentionally collect or process sensitive personal information (including religious beliefs, health data,
+          biometric data, or precise location).
+        </p>
+
+        <h3>No ads, no analytics</h3>
+        <p>
+          Ramadan Guide does <strong>not</strong> use advertising SDKs and does <strong>not</strong> use analytics SDKs.
+        </p>
+      </section>
+
+      <div class="hr"></div>
+
+      <section id="process">
+        <h2>2. How Do We Use Your Information?</h2>
+        <p class="muted">
+          In short: We use information only to provide and maintain the App, respond to you, keep the App secure, and comply with law.
+        </p>
+
+        <ul>
+          <li><strong>Provide the Services:</strong> deliver App features and user support.</li>
+          <li><strong>Support & communication:</strong> reply to your questions, feedback, and requests.</li>
+          <li><strong>Improve stability:</strong> troubleshoot issues and fix bugs using diagnostic information (e.g., crash logs).</li>
+          <li><strong>Security:</strong> protect the App and users from abuse and security risks.</li>
+          <li><strong>Legal compliance:</strong> comply with applicable laws and valid legal requests.</li>
+        </ul>
+      </section>
+
+      <div class="hr"></div>
+
+      <section id="share">
+        <h2>3. When and With Whom Do We Share Your Information?</h2>
+        <p class="muted">In short: We do not share your personal information with third parties except in limited situations.</p>
+
+        <h3>No third-party marketing</h3>
+        <p>We do not share your personal information for marketing or advertising purposes.</p>
+
+        <h3>Business transfers</h3>
+        <p>
+          We may share or transfer information in connection with a merger, sale of assets, financing,
+          or acquisition of all or part of our business.
+        </p>
+
+        <h3>Legal requirements</h3>
+        <p>
+          We may disclose information if required to do so by law or in response to valid requests by public authorities
+          (for example, a court or government agency).
+        </p>
+
+        <h3>No sale of personal data</h3>
+        <p>We do not sell your personal information.</p>
+      </section>
+
+      <div class="hr"></div>
+
+      <section id="retain">
+        <h2>4. How Long Do We Keep Your Information?</h2>
+        <p class="muted">
+          In short: We keep information only as long as needed for the purposes described in this policy,
+          unless a longer retention period is required by law.
+        </p>
+        <p>
+          If you contact us, we may keep your message for as long as needed to respond and provide support.
+          When we no longer have a legitimate need to keep it, we will delete or anonymize it where possible.
+        </p>
+        <p class="muted">
+          Note: Diagnostic data (like crash logs) may be stored for a limited period to help improve stability.
+        </p>
+      </section>
+
+      <div class="hr"></div>
+
+      <section id="minors">
+        <h2>5. Children’s Privacy</h2>
+        <p class="muted">
+          In short: We do not knowingly collect personal information from children under 13 (or the age required by local law).
+        </p>
+        <p>
+          If you believe a child has provided personal information, please contact us at
+          <a href="mailto:lo2tare@gmail.com">lo2tare@gmail.com</a> and we will take steps to delete it.
+        </p>
+      </section>
+
+      <div class="hr"></div>
+
+      <section id="rights">
+        <h2>6. Your Privacy Rights</h2>
+        <p class="muted">
+          In short: Depending on where you live, you may have rights to access, correct, delete, or restrict processing of your information.
+        </p>
+
+        <h3>Requests</h3>
+        <p>
+          You can request access or deletion of your personal information by contacting us using the details in
+          <a href="#contact">Section 10</a>.
+        </p>
+
+        <h3>Withdraw consent</h3>
+        <p>
+          If we rely on your consent to process your personal information, you can withdraw your consent at any time
+          by contacting us. This will not affect processing performed before you withdrew consent.
+        </p>
+      </section>
+
+      <div class="hr"></div>
+
+      <section id="dnt">
+        <h2>7. Do-Not-Track</h2>
+        <p>
+          Some browsers and devices offer a Do-Not-Track (“DNT”) setting. There is no consistent industry standard
+          for recognizing DNT signals, so we do not currently respond to them. If a standard is adopted that we must follow,
+          we will update this policy.
+        </p>
+      </section>
+
+      <div class="hr"></div>
+
+      <section id="regions">
+        <h2>8. Region-Specific Rights</h2>
+        <p class="muted">In short: You may have additional rights depending on your country/region.</p>
+
+        <h3>European Economic Area (EEA) / UK</h3>
+        <p>
+          If you are located in the EEA/UK, you may have rights under applicable data protection laws, including
+          access, correction, deletion, restriction, portability, and objection in certain cases.
+        </p>
+
+        <h3>California</h3>
+        <p>
+          If you are a California resident, you may have additional rights under applicable privacy laws.
+          We do not sell personal information.
+        </p>
+
+        <h3>Australia</h3>
+        <p>
+          We collect and process information under Australia's Privacy Act 1988. You may request access to or correction
+          of your personal information by contacting us.
+        </p>
+
+        <h3>Republic of South Africa</h3>
+        <p>
+          You may request access to or correction of your personal information by contacting us. If you are unsatisfied with how we
+          address a complaint, you can contact:
+        </p>
+        <ul>
+          <li><strong>The Information Regulator (South Africa)</strong></li>
+          <li>General enquiries: <a href="mailto:enquiries@inforegulator.org.za">enquiries@inforegulator.org.za</a></li>
+          <li>Complaints: <a href="mailto:PAIAComplaints@inforegulator.org.za">PAIAComplaints@inforegulator.org.za</a> &amp;
+              <a href="mailto:POPIAComplaints@inforegulator.org.za">POPIAComplaints@inforegulator.org.za</a></li>
+        </ul>
+      </section>
+
+      <div class="hr"></div>
+
+      <section id="updates">
+        <h2>9. Updates to This Policy</h2>
+        <p class="muted">In short: We may update this policy from time to time.</p>
+        <p>
+          We will update the “Last updated” date at the top of this page. If we make material changes, we may notify you
+          through the App or by other appropriate means.
+        </p>
+      </section>
+
+      <div class="hr"></div>
+
+      <section id="contact">
+        <h2>10. Contact Us</h2>
+        <p>If you have questions or comments about this Privacy Policy, contact us:</p>
+        <ul>
+          <li><strong>Developer/Controller:</strong> abdelrahman</li>
+          <li><strong>Email:</strong> <a href="mailto:lo2tare@gmail.com">lo2tare@gmail.com</a></li>
+          <li><strong>Phone:</strong> <a href="tel:+201129374123">+201129374123</a></li>
+          <li><strong>Address:</strong> giza faisal, Egypt</li>
+        </ul>
+      </section>
+
+      <div class="hr"></div>
+
+      <section id="requests">
+        <h2>11. Requests (Access / Deletion)</h2>
+        <p class="muted">
+          In short: You can request access or deletion of your personal information by emailing us.
+        </p>
+        <p>
+          Please email <a href="mailto:lo2tare@gmail.com?subject=Privacy%20Request%20(Ramadan%20Guide)">lo2tare@gmail.com</a> with:
+        </p>
+        <ul>
+          <li>Your contact email</li>
+          <li>Your request type: <strong>Access</strong> or <strong>Deletion</strong></li>
+          <li>Any details that help us locate the information (if applicable)</li>
+        </ul>
+        <p class="muted">
+          We may need to verify your request before completing it, in accordance with applicable laws.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Ramadan Guide — Privacy Policy
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const btn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => {
+      btn.style.display = window.scrollY > 600 ? "block" : "none";
+    });
+    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  </script>
+</body>
+</html>
